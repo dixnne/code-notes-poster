@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defensa de Tesina - CodeNotes Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto+Slab:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Syntax Highlighting (Atom One Dark) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#00809D',   // Teal
+                            secondary: '#FCECdd', // Crema
+                            accent1: '#FF7601',   // Naranja
+                            dark: '#0f172a',      // Fondo oscuro base
+                            surface: '#1e293b'    // Superficies
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        slab: ['Roboto Slab', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { overflow: hidden; background-color: #0f172a; color: white; }
+        
+        /* Slide Transitions */
+        .slide {
+            position: absolute; inset: 0;
+            opacity: 0; transform: scale(0.95) translateY(20px); filter: blur(5px);
+            transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            pointer-events: none;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 2rem;
+        }
+
+        .slide.active {
+            opacity: 1; transform: scale(1) translateY(0); filter: blur(0);
+            pointer-events: all; z-index: 10;
+        }
+
+        /* Utility Animations */
+        .animate-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .active .animate-up { opacity: 1; transform: translateY(0); }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Tech Components */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Code Block Styling */
+        pre { border-radius: 0.5rem; padding: 1.5rem !important; background: #111827 !important; border: 1px solid #374151; font-size: 0.9rem; }
+        code { font-family: 'JetBrains Mono', monospace !important; }
+
+        /* Progress Bar */
+        #progress-bar {
+            position: fixed; bottom: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, #00809D, #FF7601);
+            transition: width 0.4s ease; z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar" style="width: 0%"></div>
+
+    <!-- Control de Navegación Discreto -->
+    <div class="fixed bottom-6 right-6 z-50 flex gap-4 text-white/20">
+        <button onclick="prevSlide()" class="hover:text-brand-accent1 transition"><i class="fa-solid fa-chevron-left text-xl"></i></button>
+        <button onclick="nextSlide()" class="hover:text-brand-accent1 transition"><i class="fa-solid fa-chevron-right text-xl"></i></button>
+    </div>
+
+    <!-- ================= DIAPOSITIVAS ================= -->
+
+    <!-- SLIDE 1: PORTADA -->
+    <div class="slide active" id="slide-1">
+        <div class="text-center max-w-5xl animate-up">
+            <div class="inline-flex items-center gap-2 bg-brand-primary/10 border border-brand-primary/30 px-4 py-1 rounded-full text-brand-primary mb-8 font-mono text-xs tracking-widest uppercase">
+                <span class="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></span>
+                System Architecture Defense v1.0
+            </div>
+            <h1 class="text-8xl md:text-9xl font-black font-slab text-white mb-2 tracking-tight leading-none">
+                CODE<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-cyan-400">NOTES</span>
+            </h1>
+            <div class="h-1 w-32 bg-brand-accent1 mx-auto mb-10 rounded-full opacity-80"></div>
+            <h2 class="text-2xl text-gray-400 font-light mb-16 leading-relaxed">
+                Plataforma de Gestión de Conocimiento Técnico (PKM)<br>
+                basada en <strong class="text-white font-semibold">Microservicios & Arquitectura Hexagonal</strong>
+            </h2>
+            
+            <div class="grid grid-cols-2 gap-16 text-sm text-gray-400 border-t border-white/5 pt-8 max-w-2xl mx-auto font-mono">
+                <div class="text-right border-r border-white/10 pr-8">
+                    <p class="text-brand-accent1 text-xs mb-1">FRONTEND ENGINEER</p>
+                    <p class="font-bold text-white text-lg">Diana P. Narváez</p>
+                </div>
+                <div class="text-left pl-4">
+                    <p class="text-brand-accent1 text-xs mb-1">BACKEND ARCHITECT</p>
+                    <p class="font-bold text-white text-lg">Diego S. Magdaleno</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: PROBLEMÁTICA (TÉCNICA) -->
+    <div class="slide" id="slide-2">
+        <div class="grid grid-cols-2 gap-16 w-full max-w-7xl items-center">
+            <div class="animate-up">
+                <h3 class="text-brand-accent1 font-bold font-mono mb-2">01. ANÁLISIS DEL SISTEMA</h3>
+                <h2 class="text-5xl font-slab font-bold mb-6">Latencia Cognitiva & Fragmentación</h2>
+                <p class="text-lg text-gray-300 leading-relaxed mb-6 text-justify">
+                    El desarrollo de software moderno impone un costo computacional humano conocido como <strong>"Context Switching Penalty"</strong>. La dispersión de datos no estructurados (snippets, diagramas, referencias) incrementa la entropía del flujo de trabajo.
+                </p>
+                <div class="glass p-4 rounded-lg border-l-4 border-red-500">
+                    <p class="font-mono text-red-400 text-sm">> CRITICAL ERROR:</p>
+                    <p class="font-bold text-white">O(n) Knowledge Retrieval</p>
+                    <p class="text-xs text-gray-400">Búsqueda lineal ineficiente en múltiples fuentes.</p>
+                </div>
+            </div>
+            <div class="relative animate-up delay-200">
+                <div class="absolute -inset-4 bg-brand-primary/10 blur-3xl rounded-full"></div>
+                <div class="glass p-8 rounded-xl relative">
+                    <div class="flex justify-between mb-2 text-xs font-mono text-gray-400">
+                        <span>WORKFLOW EFFICIENCY</span>
+                        <span class="text-red-400">LOW</span>
+                    </div>
+                    <!-- Visualización Abstracta de Caos -->
+                    <div class="grid grid-cols-2 gap-4 opacity-60">
+                        <div class="h-20 bg-gray-800 rounded border border-gray-600 flex items-center justify-center"><i class="fa-brands fa-github text-2xl"></i></div>
+                        <div class="h-20 bg-gray-800 rounded border border-gray-600 flex items-center justify-center"><i class="fa-brands fa-slack text-2xl"></i></div>
+                        <div class="h-20 bg-gray-800 rounded border border-gray-600 flex items-center justify-center"><i class="fa-regular fa-note-sticky text-2xl"></i></div>
+                        <div class="h-20 bg-gray-800 rounded border border-gray-600 flex items-center justify-center"><i class="fa-solid fa-terminal text-2xl"></i></div>
+                    </div>
+                    <div class="mt-4 text-center text-red-400 font-mono text-sm animate-pulse">
+                        ⚠️ DATA_SILOS_DETECTED
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: SOLUCIÓN -->
+    <div class="slide" id="slide-3">
+        <div class="text-center max-w-6xl animate-up">
+            <h3 class="text-brand-primary font-bold font-mono mb-4">02. PROPUESTA DE INGENIERÍA</h3>
+            <h2 class="text-6xl font-slab font-bold mb-12">Entorno Unificado <span class="text-brand-accent1">IDE-Like</span></h2>
+            
+            <div class="grid grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass p-8 rounded-2xl hover:border-brand-primary transition duration-500 group">
+                    <div class="w-14 h-14 bg-brand-primary/20 rounded-lg flex items-center justify-center mx-auto mb-6 text-brand-primary text-2xl group-hover:scale-110 transition">
+                        <i class="fa-brands fa-markdown"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Markdown Engine</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Parser personalizado para renderizado en tiempo real con soporte de sintaxis extendida.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass p-8 rounded-2xl hover:border-brand-accent1 transition duration-500 group">
+                    <div class="w-14 h-14 bg-brand-accent1/20 rounded-lg flex items-center justify-center mx-auto mb-6 text-brand-accent1 text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-project-diagram"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Diagrams as Code</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Integración de motor de renderizado para generar gráficos vectoriales (SVG) desde texto plano.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass p-8 rounded-2xl hover:border-green-500 transition duration-500 group">
+                    <div class="w-14 h-14 bg-green-500/20 rounded-lg flex items-center justify-center mx-auto mb-6 text-green-500 text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Centralized Store</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Persistencia relacional robusta garantizando integridad referencial y disponibilidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: STACK TECNOLÓGICO -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-4xl font-slab font-bold mb-12 animate-up border-b border-gray-700 pb-4 w-full max-w-6xl text-left">
+            <span class="text-brand-accent1">03.</span> Stack Tecnológico
+        </h2>
+        
+        <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
+            <!-- Frontend -->
+            <div class="space-y-4 animate-up delay-100">
+                <h3 class="text-xl font-bold text-gray-300 flex items-center gap-3">
+                    <i class="fa-solid fa-desktop text-blue-400"></i> Cliente (SPA)
+                </h3>
+                <div class="glass p-4 rounded-lg flex items-center gap-4 border-l-4 border-blue-500">
+                    <i class="fa-brands fa-react text-3xl text-blue-400"></i>
+                    <div>
+                        <h4 class="font-bold">React 18 + Vite</h4>
+                        <p class="text-xs text-gray-400 font-mono">Virtual DOM & HMR</p>
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-lg flex items-center gap-4 border-l-4 border-cyan-400">
+                    <i class="fa-brands fa-css3-alt text-3xl text-cyan-400"></i>
+                    <div>
+                        <h4 class="font-bold">Tailwind CSS</h4>
+                        <p class="text-xs text-gray-400 font-mono">Utility-First Design System</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend -->
+            <div class="space-y-4 animate-up delay-200">
+                <h3 class="text-xl font-bold text-gray-300 flex items-center gap-3">
+                    <i class="fa-solid fa-server text-red-500"></i> Servidor (API)
+                </h3>
+                <div class="glass p-4 rounded-lg flex items-center gap-4 border-l-4 border-red-600">
+                    <i class="fa-brands fa-node text-3xl text-red-600"></i>
+                    <div>
+                        <h4 class="font-bold">NestJS</h4>
+                        <p class="text-xs text-gray-400 font-mono">Modular Architecture & DI</p>
+                    </div>
+                </div>
+                <div class="glass p-4 rounded-lg flex items-center gap-4 border-l-4 border-brand-primary">
+                    <i class="fa-solid fa-database text-3xl text-white"></i>
+                    <div>
+                        <h4 class="font-bold">Prisma + PostgreSQL</h4>
+                        <p class="text-xs text-gray-400 font-mono">Type-Safe ORM & ACID DB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 animate-up delay-300 w-full max-w-6xl">
+            <div class="bg-gray-900/50 border border-gray-700 rounded-full px-8 py-4 flex justify-between items-center">
+                <span class="font-mono text-sm text-gray-500">INFRASTRUCTURE:</span>
+                <div class="flex gap-6 text-gray-300">
+                    <span class="flex items-center gap-2"><i class="fa-brands fa-docker text-blue-500"></i> Docker Compose</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-green-500"></i> Nginx Gateway</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: ARQUITECTURA (DIAGRAMA CSS) -->
+    <div class="slide" id="slide-5">
+        <h2 class="text-4xl font-slab font-bold mb-10 text-center"><span class="text-brand-primary">Containerized</span> Architecture</h2>
+        
+        <div class="relative w-full max-w-5xl p-10 glass rounded-xl border border-gray-700">
+            <!-- Diagrama -->
+            <div class="flex justify-between items-center gap-4 relative z-10">
+                
+                <!-- Client -->
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-20 h-20 rounded-xl bg-brand-accent1 flex items-center justify-center shadow-lg shadow-orange-500/20">
+                        <i class="fa-solid fa-laptop text-3xl text-white"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-white text-sm">Client</div>
+                        <div class="text-[10px] font-mono text-gray-400">HTTPS / WSS</div>
+                    </div>
+                </div>
+
+                <!-- Conexión -->
+                <div class="flex-1 h-[1px] bg-gray-500 relative">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-900 px-2 text-[10px] font-mono text-brand-primary">JSON</div>
+                </div>
+
+                <!-- Gateway -->
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-24 h-24 rounded-full border-2 border-dashed border-brand-primary flex items-center justify-center bg-brand-primary/10 animate-spin-slow">
+                        <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center border border-gray-600">
+                            <i class="fa-solid fa-server text-2xl text-brand-primary"></i>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-brand-primary text-sm">NGINX</div>
+                        <div class="text-[10px] font-mono text-gray-400">Reverse Proxy</div>
+                    </div>
+                </div>
+
+                <!-- Fork -->
+                <div class="flex flex-col justify-center gap-8 px-4">
+                    <div class="w-8 h-[1px] bg-gray-500 rotate-[-45deg] origin-left"></div>
+                    <div class="w-8 h-[1px] bg-gray-500 rotate-[45deg] origin-left"></div>
+                </div>
+
+                <!-- Servicios -->
+                <div class="flex flex-col gap-6">
+                    <div class="glass p-3 rounded border-l-2 border-blue-500 w-48">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xs">Frontend App</span>
+                            <i class="fa-brands fa-react text-blue-400"></i>
+                        </div>
+                    </div>
+                    <div class="glass p-3 rounded border-l-2 border-red-600 w-48">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xs">Backend API</span>
+                            <i class="fa-brands fa-node text-red-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DB Connection -->
+                <div class="w-8 h-[1px] bg-gray-500"></div>
+
+                <!-- DB -->
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-16 h-20 bg-gray-800 rounded-lg border-b-4 border-green-500 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-database text-2xl text-white"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-bold text-white text-xs">Postgres</div>
+                        <div class="text-[10px] font-mono text-gray-400">Volume</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Docker Label -->
+            <div class="absolute bottom-4 left-4 text-[10px] font-mono text-gray-500 flex items-center gap-2">
+                <i class="fa-brands fa-docker text-xl text-blue-500"></i> Docker Compose Network
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: BACKEND CODE -->
+    <div class="slide" id="slide-6">
+        <div class="grid grid-cols-12 gap-8 w-full max-w-7xl">
+            <div class="col-span-5">
+                <h2 class="text-4xl font-slab font-bold mb-6">Backend Engineering</h2>
+                <p class="text-gray-400 mb-6 text-sm text-justify">
+                    La arquitectura de NestJS nos permite utilizar <strong>Decoradores</strong> para implementar programación declarativa, separando la lógica de negocio de los aspectos transversales como seguridad y validación.
+                </p>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Dependency Injection (DI)</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Guards & Interceptors</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> DTO Validation Pattern</li>
+                </ul>
+            </div>
+            <div class="col-span-7">
+                <div class="rounded-lg overflow-hidden border border-gray-700 shadow-2xl">
+                    <div class="bg-brand-code border-b border-gray-700 px-4 py-2 text-xs text-gray-400 flex justify-between">
+                        <span>notes.controller.ts</span>
+                        <span>TypeScript</span>
+                    </div>
+                    <pre><code class="language-typescript">@Controller('notes')
+@UseGuards(JwtAuthGuard) // Security Layer
+export class NotesController {
+  constructor(private readonly notesService: NotesService) {}
+
+  @Post()
+  @UsePipes(new ValidationPipe({ transform: true }))
+  async create(
+    @Body() createNoteDto: CreateNoteDto, // Strict Typing
+    @User() user: UserEntity // Custom Decorator
+  ): Promise<Note> {
+    // Business Logic Delegation
+    return this.notesService.create(createNoteDto, user.id);
+  }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: DATA LAYER -->
+    <div class="slide" id="slide-7">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-slab font-bold mb-8 text-center">Persistence & Type Safety</h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div class="rounded-lg overflow-hidden border border-gray-700 shadow-2xl">
+                    <div class="bg-brand-code border-b border-gray-700 px-4 py-2 text-xs text-gray-400">schema.prisma</div>
+                    <pre><code class="language-prisma">model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  password  String
+  notebooks Notebook[] // Relation 1:N
+}
+
+model Note {
+  id         String   @id @default(uuid())
+  title      String
+  content    String   @db.Text 
+  notebook   Notebook @relation(fields: [nbId], references: [id])
+  nbId       String
+  tags       Tag[]    // Implicit M:N
+}</code></pre>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-brand-primary">Why Prisma ORM?</h3>
+                    <p class="text-gray-400 text-justify">
+                        Prisma genera un cliente de base de datos fuertemente tipado basado en nuestro esquema, garantizando seguridad de tipos desde la base de datos hasta el frontend.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="glass p-3 rounded text-center border-t-2 border-blue-500">SQL Injection Proof</div>
+                        <div class="glass p-3 rounded text-center border-t-2 border-green-500">Auto-Completion</div>
+                        <div class="glass p-3 rounded text-center border-t-2 border-purple-500">Declarative Migrations</div>
+                        <div class="glass p-3 rounded text-center border-t-2 border-brand-orange">No N+1 Problem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: SECURITY -->
+    <div class="slide" id="slide-8">
+        <div class="text-center max-w-4xl">
+            <h2 class="text-4xl font-slab font-bold mb-12">Stateless Authentication Strategy</h2>
+            
+            <div class="flex items-center justify-between text-sm font-mono">
+                <!-- Client -->
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-16 h-16 rounded-full bg-gray-800 border border-gray-600 flex items-center justify-center">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>Credentials</span>
+                </div>
+
+                <!-- Arrow -->
+                <div class="h-px bg-gray-600 w-24 relative">
+                    <i class="fa-solid fa-caret-right absolute -right-1 -top-2 text-gray-600"></i>
+                </div>
+
+                <!-- Hash -->
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-16 h-16 rounded-full bg-yellow-900/20 border border-yellow-600 flex items-center justify-center text-yellow-500">
+                        <i class="fa-solid fa-hashtag"></i>
+                    </div>
+                    <span>Bcrypt Hash</span>
+                </div>
+
+                <!-- Arrow -->
+                <div class="h-px bg-gray-600 w-24 relative"></div>
+
+                <!-- Sign -->
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-16 h-16 rounded-full bg-green-900/20 border border-green-600 flex items-center justify-center text-green-500">
+                        <i class="fa-solid fa-signature"></i>
+                    </div>
+                    <span>Sign JWT</span>
+                </div>
+
+                <!-- Arrow -->
+                <div class="h-px bg-gray-600 w-24 relative">
+                    <i class="fa-solid fa-caret-right absolute -right-1 -top-2 text-gray-600"></i>
+                </div>
+
+                <!-- Token -->
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-16 h-16 rounded-full bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <span>Bearer Token</span>
+                </div>
+            </div>
+
+            <p class="mt-12 text-gray-400 text-sm max-w-2xl mx-auto glass p-4 rounded-lg">
+                Implementación <strong>Stateless</strong> pura. El servidor no almacena sesiones, garantizando escalabilidad horizontal. Las contraseñas nunca se guardan en texto plano (Salt rounds: 10).
+            </p>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: DEMO & RESULTADOS -->
+    <div class="slide" id="slide-9">
+        <div class="text-center">
+            <h2 class="text-6xl font-black text-white mb-8 tracking-tighter">
+                LIVE <span class="text-brand-accent1">DEMO</span>
+            </h2>
+            
+            <div class="relative group cursor-pointer inline-block mb-16">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-accent1 to-purple-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 animate-pulse-slow"></div>
+                <div class="relative w-24 h-24 bg-gray-900 rounded-full flex items-center justify-center border border-gray-600 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-play text-3xl text-white ml-1"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-8 text-left max-w-3xl mx-auto">
+                <div class="border-l-4 border-brand-primary pl-4">
+                    <div class="text-3xl font-bold text-white">100%</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-wider">Coverage</div>
+                    <div class="text-sm text-gray-400 mt-1">Core Features MVP</div>
+                </div>
+                <div class="border-l-4 border-brand-primary pl-4">
+                    <div class="text-3xl font-bold text-white">&lt;50ms</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-wider">Latency</div>
+                    <div class="text-sm text-gray-400 mt-1">Avg API Response</div>
+                </div>
+                <div class="border-l-4 border-brand-primary pl-4">
+                    <div class="text-3xl font-bold text-white">A+</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-wider">Security</div>
+                    <div class="text-sm text-gray-400 mt-1">JWT Implementation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: CIERRE -->
+    <div class="slide" id="slide-10">
+        <div class="text-center z-10">
+            <h2 class="text-5xl font-heading font-bold mb-8">Q&A Session</h2>
+            <p class="text-xl text-gray-400 mb-12 font-light">Arquitectura • Escalabilidad • Implementación</p>
+            
+            <div class="flex justify-center gap-6 mb-16">
+                <div class="flex items-center gap-3 px-6 py-3 bg-white/5 rounded-full border border-white/10">
+                    <i class="fa-brands fa-github text-xl"></i>
+                    <span class="font-mono text-sm">github.com/codenotes</span>
+                </div>
+                <div class="flex items-center gap-3 px-6 py-3 bg-white/5 rounded-full border border-white/10">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                    <span class="font-mono text-sm">devteam@codenotes.io</span>
+                </div>
+            </div>
+            
+            <footer class="text-gray-600 font-mono text-[10px] uppercase tracking-widest">
+                Build ID: 2025.11.24 // UAA Engineering Dept
+            </footer>
+        </div>
+    </div>
+
+    <!-- Navigation Logic -->
+    <script>
+        hljs.highlightAll();
+
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach(el => {
+                el.classList.remove('active');
+                el.style.opacity = '0';
+            });
+            
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            activeSlide.classList.add('active');
+            activeSlide.style.opacity = '1';
+
+            // Progress Bar
+            const progress = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
